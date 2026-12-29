@@ -125,9 +125,18 @@ namespace SunspireArena
         private void OnStateChanged(RunState state)
         {
             if (state == RunState.Won)
-                TriggerMilestoneMoment("SUNSPIRE VICTORY");
+                TriggerVictoryBurstOnly();
             else if (state == RunState.Lost)
                 TriggerCameraImpulse(0.8f);
+        }
+
+        public void TriggerVictoryBurstOnly()
+        {
+            Vector3 origin = PlayerController.Instance != null
+                ? PlayerController.Instance.transform.position
+                : Vector3.zero;
+            VfxPool.Instance?.EmitMilestoneConfetti(origin);
+            GameShellUI.Instance?.PlayAccentFlashOnly();
         }
 
         public void TriggerMilestoneMoment(string title)

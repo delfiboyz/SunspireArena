@@ -148,13 +148,16 @@ namespace SunspireArena
 
         public void RestartRun()
         {
+            Telemetry.OnBeforeSceneReload(returningToTitle: false);
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         public void ReturnToTitle()
         {
-            RestartRun();
+            Telemetry.OnBeforeSceneReload(returningToTitle: true);
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         public void AddShard(int amount = 1, Vector3 worldPos = default)

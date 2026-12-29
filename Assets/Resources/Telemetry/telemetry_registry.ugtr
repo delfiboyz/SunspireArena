@@ -1,0 +1,163 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/insights/telemetry-registry.schema.json",
+  "schema_version": "1.0-draft",
+  "project": {
+    "unity_project_id": "29719104-e9d5-42cc-a952-55df3ffa6b93",
+    "app_version": "0.1.0",
+    "audience": "general",
+    "identity": {
+      "source": "ugs_authentication",
+      "note": "Anonymous UGS player sign-in via PlayerAuthentication.cs; WithUser unwired"
+    }
+  },
+  "profile": {
+    "progression_topology": "run_based",
+    "session_cadence": "bite_size",
+    "appointment_pressure": false,
+    "economy_structure": [
+      "single_soft"
+    ],
+    "monetization": [
+      "none"
+    ],
+    "social_fabric": "async_competitive",
+    "content_model": {
+      "authorship": "authored",
+      "delivery": "static"
+    },
+    "skill_expression": "execution_twitch",
+    "player_role": "symmetric",
+    "consent_surfaces": [
+      "none"
+    ],
+    "declared_by": "agent",
+    "confidence_notes": "All axes derived directly from SunspireArena code: run-based 60s/15-shard survival arena, single soft shard resource, no IAP or ads, async leaderboard."
+  },
+  "screens": [
+    {
+      "id": "scr_title",
+      "name": "Title Screen",
+      "kind": "menu",
+      "unity_ref": {
+        "scene": "Assets/Scenes/SampleScene.unity",
+        "class": "GameShellUI",
+        "object_path": "GameCanvas/SafeAreaRoot/TitlePanel"
+      },
+      "nav_edges": [
+        "scr_hud"
+      ]
+    },
+    {
+      "id": "scr_hud",
+      "name": "Arena HUD",
+      "kind": "hud",
+      "unity_ref": {
+        "scene": "Assets/Scenes/SampleScene.unity",
+        "class": "GameShellUI",
+        "object_path": "GameCanvas/SafeAreaRoot/HudPanel"
+      },
+      "nav_edges": [
+        "scr_pause",
+        "scr_ended"
+      ]
+    },
+    {
+      "id": "scr_pause",
+      "name": "Pause Overlay",
+      "kind": "overlay",
+      "unity_ref": {
+        "scene": "Assets/Scenes/SampleScene.unity",
+        "class": "GameShellUI",
+        "object_path": "GameCanvas/SafeAreaRoot/PausePanel"
+      },
+      "nav_edges": [
+        "scr_hud",
+        "scr_title"
+      ]
+    },
+    {
+      "id": "scr_ended",
+      "name": "Run Summary Overlay",
+      "kind": "overlay",
+      "unity_ref": {
+        "scene": "Assets/Scenes/SampleScene.unity",
+        "class": "GameShellUI",
+        "object_path": "GameCanvas/SafeAreaRoot/EndedPanel"
+      },
+      "nav_edges": [
+        "scr_title",
+        "scr_hud"
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode_arena",
+      "name": "Sunspire Arena"
+    }
+  ],
+  "progression": {
+    "structure": "endless",
+    "nodes": [
+      {
+        "id": "node_sunspire_arena",
+        "name": "Sunspire Temple Arena",
+        "ordinal": 1,
+        "difficulty": "standard",
+        "objectives_total": 15
+      }
+    ]
+  },
+  "phases": [
+    {
+      "id": "phase_wave_1",
+      "name": "Wave 1",
+      "kind": "round"
+    },
+    {
+      "id": "phase_wave_2",
+      "name": "Wave 2",
+      "kind": "round"
+    },
+    {
+      "id": "phase_wave_3",
+      "name": "Wave 3",
+      "kind": "round"
+    },
+    {
+      "id": "phase_wave_4",
+      "name": "Wave 4",
+      "kind": "round"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res_solar_shard",
+      "name": "Solar Shard",
+      "kind": "other",
+      "sources": [
+        "arena_pickup"
+      ],
+      "sinks": []
+    }
+  ],
+  "enums": {
+    "outcome_reasons": [
+      "survived",
+      "shard_goal",
+      "health_depleted",
+      "restarted",
+      "returned_to_title"
+    ],
+    "difficulty_labels": [
+      "standard"
+    ],
+    "earn_spend_reasons": [
+      "arena_pickup"
+    ]
+  },
+  "dynamic": {
+    "enabled": false,
+    "entity_types": []
+  }
+}

@@ -37,9 +37,9 @@ namespace SunspireArena
                 name = "SunspireParticleMat"
             };
 
-            pickupBurst = CreateBurstSystem("Vfx_PickupBurst", SunspirePalette.AccentSolar, SunspirePalette.CharacterSecondary, 0.45f, 0.28f, 2.8f, 0.25f);
-            dashPuff = CreateBurstSystem("Vfx_DashPuff", SunspirePalette.WallSandstone, SunspirePalette.FloorTrim, 0.35f, 0.34f, 1.8f, 0.1f);
-            pulseBurst = CreateBurstSystem("Vfx_PulseBurst", SunspirePalette.AccentSolar, SunspirePalette.CharacterPrimary, 0.55f, 0.42f, 7.5f, 0.0f);
+            pickupBurst = CreateBurstSystem("Vfx_PickupBurst", SunspirePalette.AccentSolar, SunspirePalette.CharacterSecondary, 0.65f, 0.44f, 3.6f, 0.2f);
+            dashPuff = CreateBurstSystem("Vfx_DashPuff", SunspirePalette.WallSandstone, SunspirePalette.FloorTrim, 0.42f, 0.38f, 2.0f, 0.1f);
+            pulseBurst = CreateBurstSystem("Vfx_PulseBurst", SunspirePalette.AccentSolar, SunspirePalette.CharacterPrimary, 0.72f, 0.56f, 8.2f, 0.0f);
             meteorBurst = CreateBurstSystem("Vfx_MeteorBurst", SunspirePalette.DangerCrimson, SunspirePalette.EnemyCore, 0.55f, 0.45f, 5.2f, 0.45f);
             milestoneConfetti = CreateConfettiSystem("Vfx_MilestoneConfetti");
             ambientMotes = CreateAmbientMotes("Vfx_AmbientMotes");
@@ -173,6 +173,7 @@ namespace SunspireArena
             go.transform.SetParent(transform, false);
             go.transform.position = new Vector3(0f, 3.5f, 0f);
             var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
             var main = ps.main;
             main.playOnAwake = true;

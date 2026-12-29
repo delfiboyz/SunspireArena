@@ -271,6 +271,11 @@ namespace SunspireArena
                 resumeButton.onClick.RemoveAllListeners();
                 resumeButton.onClick.AddListener(() =>
                 {
+                    if (GameAudioManager.Instance != null)
+                    {
+                        Telemetry.RecordSettingChanged("music_vol", Mathf.RoundToInt(GameAudioManager.Instance.MusicVol * 100f).ToString());
+                        Telemetry.RecordSettingChanged("sfx_vol", Mathf.RoundToInt(GameAudioManager.Instance.SFXVol * 100f).ToString());
+                    }
                     GameAudioManager.Instance?.PlayUiClick();
                     GameLoop.Instance?.ResumeRun();
                 });
@@ -424,6 +429,11 @@ namespace SunspireArena
             if (pausePanel != null) pausePanel.SetActive(state == RunState.Paused);
             if (pauseDimOverlay != null) pauseDimOverlay.gameObject.SetActive(state == RunState.Paused);
             if (endedPanel != null) endedPanel.SetActive(state == RunState.Won || state == RunState.Lost);
+            if ((state == RunState.Won || state == RunState.Lost) && milestoneBannerRoot != null)
+            {
+                if (milestoneRoutine != null) { StopCoroutine(milestoneRoutine); milestoneRoutine = null; }
+                milestoneBannerRoot.gameObject.SetActive(false);
+            }
 
             UpdateTouchVisibility();
 
@@ -564,6 +574,15 @@ namespace SunspireArena
         {
             if (musicSlider != null) musicSlider.SetValueWithoutNotify(data.musicVol);
             if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(data.sfxVol);
+        }
+
+        public void PlayAccentFlashOnly()
+        {
+            if (flashOverlay == null) return;
+            StartCoroutine(Ease.Tween(0.14f, u =>
+            {
+                flashOverlay.color = SunspirePalette.WithAlpha(SunspirePalette.AccentSolar, Mathf.Lerp(0.45f, 0f, u));
+            }, Ease.OutCubic, unscaled: true));
         }
 
         public void PlayMilestoneBanner(string text)

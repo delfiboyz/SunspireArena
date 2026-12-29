@@ -217,6 +217,7 @@ namespace SunspireArena
             try
             {
                 await LeaderboardsService.Instance.AddPlayerScoreAsync(LeaderboardId, score);
+                Telemetry.RecordPostScore(score, LeaderboardId);
                 var entry = await LeaderboardsService.Instance.GetPlayerScoreAsync(LeaderboardId);
                 LastRankDisplay = entry != null ? $"Rank: #{entry.Rank + 1}" : "Rank: unavailable";
             }

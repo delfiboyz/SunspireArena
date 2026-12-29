@@ -1,0 +1,68 @@
+{
+  "fingerprint": {
+    "script_count": 22,
+    "newest_script_mtime": "2026-12-30T03:34:31Z",
+    "count_rule": "all .cs under Assets/ incl. Plugins/, excl. Library/"
+  },
+  "bus": {
+    "present": true,
+    "class": "GameLoop",
+    "kind": "event_owner",
+    "evidence": "Assets/Scripts/GameLoop.cs:46 (StateChanged)",
+    "events": [
+      { "name": "StateChanged", "evidence": "Assets/Scripts/GameLoop.cs:46 (StateChanged)" },
+      { "name": "ShardCollected", "evidence": "Assets/Scripts/GameLoop.cs:47 (ShardCollected)" },
+      { "name": "HealthChanged", "evidence": "Assets/Scripts/GameLoop.cs:48 (HealthChanged)" },
+      { "name": "ScoreChanged", "evidence": "Assets/Scripts/GameLoop.cs:49 (ScoreChanged)" },
+      { "name": "WaveChanged", "evidence": "Assets/Scripts/GameLoop.cs:50 (WaveChanged)" },
+      { "name": "MilestoneReached", "evidence": "Assets/Scripts/GameLoop.cs:51 (MilestoneReached)" },
+      { "name": "PulseChargeChanged", "evidence": "Assets/Scripts/GameLoop.cs:52 (PulseChargeChanged)" }
+    ],
+    "checked": "Grep for event Action / UnityEvent / EventBus / Signal across Assets/Scripts found GameLoop event owner with 7 subscribed C# events."
+  },
+  "existing_analytics": [],
+  "state_owners": [
+    { "class": "GameLoop", "owns": "run state, timer, shards, score, health, waves, pulse charges", "evidence": "Assets/Scripts/GameLoop.cs:95 (StartRun)", "file": "Assets/Scripts/GameLoop.cs" },
+    { "class": "GameShellUI", "owns": "title, HUD, pause, settings sliders, and ended overlays", "evidence": "Assets/Scripts/GameShellUI.cs:422 (titlePanel)", "file": "Assets/Scripts/GameShellUI.cs" },
+    { "class": "LiveServicesManager", "owns": "UGS Cloud Save, Remote Config kill switch, and Leaderboards", "evidence": "Assets/Scripts/LiveServicesManager.cs:219 (AddPlayerScoreAsync)", "file": "Assets/Scripts/LiveServicesManager.cs" }
+  ],
+  "screens": [
+    { "id": "scr_title", "kind": "menu", "evidence": "Assets/Scripts/GameShellUI.cs:422 (titlePanel)" },
+    { "id": "scr_hud", "kind": "hud", "evidence": "Assets/Scripts/GameShellUI.cs:423 (hudPanel)" },
+    { "id": "scr_pause", "kind": "overlay", "evidence": "Assets/Scripts/GameShellUI.cs:424 (pausePanel)" },
+    { "id": "scr_ended", "kind": "overlay", "evidence": "Assets/Scripts/GameShellUI.cs:426 (endedPanel)" }
+  ],
+  "modes": [
+    { "id": "mode_arena", "evidence": "Assets/Scripts/GameLoop.cs:95 (StartRun)" }
+  ],
+  "progression": {
+    "topology_candidate": "run_based",
+    "checked": "Inspected GameLoop.cs and ArenaDirector.cs: single-arena timed/shard survival runs with escalating waves.",
+    "evidence": "Assets/Scripts/GameLoop.cs:95 (StartRun)",
+    "nodes": [
+      { "id": "node_sunspire_arena", "evidence": "Assets/Scripts/GameLoop.cs:95 (StartRun)" }
+    ]
+  },
+  "resources": [
+    { "id": "res_solar_shard", "evidence": "Assets/Scripts/GameLoop.cs:160 (AddShard)" }
+  ],
+  "products": [],
+  "ad_placements": [],
+  "flows": [],
+  "settings": [
+    { "name": "music_vol", "evidence": "Assets/Scripts/GameShellUI.cs:332 (musicSlider)" },
+    { "name": "sfx_vol", "evidence": "Assets/Scripts/GameShellUI.cs:342 (sfxSlider)" }
+  ],
+  "identity": {
+    "posture": "unity_auth",
+    "checked": "Checked Assets/PlayerAuthentication/PlayerAuthentication.cs for SignInAnonymouslyAsync.",
+    "evidence": "Assets/PlayerAuthentication/PlayerAuthentication.cs:46 (SignInAnonymouslyAsync)"
+  },
+  "native_surfaces": [],
+  "iap": {
+    "surface": "none",
+    "unity_iap_version": "",
+    "callback_sites": []
+  },
+  "unknowns": []
+}
